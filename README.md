@@ -1,6 +1,13 @@
-# 認識法布瑞氏症 — 三軍總醫院心臟內科衛教網站
+# 三軍總醫院心臟內科衛教網站
 
-給**病人與家屬**的法布瑞氏症（Fabry disease）衛教網站，特別著重台灣最常見的**心臟型**（IVS4+919G>A）。
+目前包含兩個衛教主題：
+
+| 主題 | 網址 |
+|---|---|
+| 認識法布瑞氏症（根目錄） | <https://randy-zhan.github.io/tsgh-cv-education/> |
+| 認識心房顫動（`af/`） | <https://randy-zhan.github.io/tsgh-cv-education/af/> |
+
+法布瑞氏症網站給**病人與家屬**，特別著重台灣最常見的**心臟型**（IVS4+919G>A）；心房顫動網站給一般民眾，共四篇文章。
 
 > 本網站內容僅供衛教參考，不能取代醫師的診斷與治療。
 
@@ -61,4 +68,4 @@ python3 -m http.server 8000
 
 1. 到 GitHub repo → **Settings → Pages**。
 2. Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`，按 Save。
-3. 約一分鐘後即可在 `https://<帳號>.github.io/fabry_edu/` 瀏覽。
+3. 約一分鐘後即可在 `https://<帳號>.github.io/tsgh-cv-education/` 瀏覽（心房顫動在 `/af/`）。
