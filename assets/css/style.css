@@ -376,3 +376,13 @@ figure.chart figcaption { font-size: .82rem; color: var(--text-muted); margin-to
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Photos ---------- */
+.hero.with-photo { display: grid; gap: 1.2rem; align-items: center; }
+.hero-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+@media (min-width: 700px) { .hero.with-photo { grid-template-columns: 1fr 1.4fr; } }
+figure.photo { margin: 1rem 0 1.8rem; }
+figure.photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+figure.photo.banner img { aspect-ratio: 21 / 9; object-fit: cover; }
+figure.photo.infographic { max-width: 520px; margin-left: auto; margin-right: auto; }
+figure.photo figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .5rem; text-align: center; line-height: 1.6; }
