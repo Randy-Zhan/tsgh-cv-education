@@ -1,0 +1,121 @@
+/* =========================================================
+   心房顫動衛教 — 補充樣式（沿用 ../assets/css/style.css）
+   ========================================================= */
+
+/* 只有 5 個選單項目，桌機寬度不必收成漢堡選單 */
+@media (min-width: 900px) {
+  .af .nav-toggle { display: none; }
+  .af .site-nav { display: block; width: auto; }
+  .af .header-inner { flex-wrap: nowrap; }
+  .af .site-nav ul { flex-direction: row; padding-bottom: 0; }
+  .af .site-nav a { padding: .45rem .7rem; font-size: .95rem; }
+}
+
+.eyebrow {
+  display: block; margin: 0 0 .3rem;
+  font-size: .9rem; font-weight: 500; letter-spacing: .06em; color: var(--accent);
+}
+
+.af-article .page-intro .lead { font-size: 1.1rem; }
+
+/* ---------- 目錄 ---------- */
+.toc details {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .2rem 1.1rem; margin: 0 0 1.5rem;
+}
+.toc summary { cursor: pointer; font-weight: 700; padding: .6rem 0; min-height: 44px; }
+.toc ol { margin: 0 0 .8rem; padding-left: 1.4rem; columns: 2 16rem; column-gap: 2rem; }
+.toc li { margin: 0 0 .3rem; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ---------- 圖片 ---------- */
+.af-fig { margin: 1.4rem 0 1.8rem; }
+.af-fig .zoom {
+  display: block; width: 100%; padding: 0; position: relative;
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: #fff; cursor: zoom-in; box-shadow: var(--shadow);
+}
+.af-fig img { display: block; width: 100%; height: auto; }
+.af-fig .zoom-hint {
+  position: absolute; right: .5rem; bottom: .5rem;
+  background: rgb(0 0 0 / .62); color: #fff; font-size: .8rem; line-height: 1;
+  padding: .4rem .6rem; border-radius: 999px; opacity: 0; transition: opacity .15s ease;
+}
+.af-fig .zoom:hover .zoom-hint, .af-fig .zoom:focus-visible .zoom-hint { opacity: 1; }
+@media (hover: none) {
+  .af-fig figcaption::after { content: "（點圖可放大）"; white-space: nowrap; }
+}
+.af-fig figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .5rem; line-height: 1.6; text-align: center; }
+
+/* 燈箱 */
+.lightbox {
+  border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; width: 1400px;
+  color: #fff;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / .85); }
+.lightbox img { display: block; width: 100%; max-height: 84vh; object-fit: contain; background: #fff; border-radius: 10px; }
+.lightbox .lb-cap { text-align: center; margin: .6rem 0 0; font-size: .95rem; }
+.lightbox form { display: flex; justify-content: flex-end; margin: 0 0 .4rem; }
+.lb-close {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgb(255 255 255 / .15); color: #fff; font-size: 1.3rem;
+}
+.lb-close:hover { background: rgb(255 255 255 / .3); }
+
+/* ---------- 表格 ---------- */
+.af-table thead th { white-space: nowrap; }
+.af-table tbody th { white-space: normal; min-width: 6.5em; }
+
+@media (max-width: 640px) {
+  .table-wrap:has(.stack) { border: 0; overflow: visible; }
+  .af-table.stack, .af-table.stack tbody, .af-table.stack tr, .af-table.stack th, .af-table.stack td { display: block; width: 100%; }
+  .af-table.stack { background: none; }
+  .af-table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .af-table.stack tr {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: .8rem; overflow: hidden;
+  }
+  .af-table.stack tbody th { background: var(--primary-soft); color: var(--primary-strong); border-bottom: 1px solid var(--border); }
+  .af-table.stack td { border-bottom: 1px dashed var(--border); padding: .55rem .9rem; }
+  .af-table.stack tr td:last-child { border-bottom: 0; }
+  .af-table.stack td::before {
+    content: attr(data-label); display: block;
+    font-size: .82rem; font-weight: 700; color: var(--text-muted); letter-spacing: .04em;
+  }
+}
+
+.note { font-size: .92rem; color: var(--text-muted); }
+
+/* ---------- 重點整理與參考資料 ---------- */
+.af-summary { margin-top: 2.4rem; }
+.af-summary h2.label {
+  border: 0; padding: 0; margin: 0 0 .3rem; font-size: 1.1rem; color: var(--accent);
+}
+details.refs {
+  margin: 1.6rem 0 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .2rem 1.1rem;
+}
+details.refs summary { cursor: pointer; font-weight: 700; padding: .6rem 0; min-height: 44px; }
+details.refs ol { padding-left: 1.4rem; overflow-wrap: anywhere; }
+
+/* ---------- 首頁 ---------- */
+.af-hero { display: grid; gap: 1.2rem; align-items: center; }
+.af-hero .af-fig { margin: 0; }
+.af-hero .af-fig figcaption { display: none; }
+@media (min-width: 900px) {
+  main:has(.af-hero) { max-width: 1000px; }
+  .af-hero { grid-template-columns: 1.1fr 1fr; padding: 2rem; }
+}
+.af-cards { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .af-cards { grid-template-columns: repeat(2, 1fr); } }
+.af-card { padding: 0 0 1.1rem; overflow: hidden; }
+.af-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; border-bottom: 1px solid var(--border); margin-bottom: .6rem; }
+.af-card .eyebrow, .af-card strong, .af-card .desc { padding: 0 1.1rem; }
+.af-card .eyebrow { margin: 0; }
+
+@media print {
+  .toc, .lightbox, .zoom-hint { display: none !important; }
+  details.refs > ol { display: block; }
+  .af-fig { break-inside: avoid; }
+}
