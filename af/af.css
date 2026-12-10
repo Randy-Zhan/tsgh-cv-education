@@ -119,3 +119,11 @@ details.refs ol { padding-left: 1.4rem; overflow-wrap: anywhere; }
   details.refs > ol { display: block; }
   .af-fig { break-inside: avoid; }
 }
+
+/* 網站首頁：沒有圖片的主題卡片 */
+.af-card .topic-icon {
+  display: grid; place-items: center; aspect-ratio: 16 / 9; font-size: 4rem;
+  background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+  border-bottom: 1px solid var(--border); margin-bottom: .6rem;
+}
+.af-card > strong { padding: 0 1.1rem; }
